@@ -1,0 +1,6 @@
+{
+  "name": "StudyPilot AI",
+  "description": "ICSE Class 10 Smart Study Management System with syllabus tracking, adaptive study planner, performance analytics, AI academic mentor, doubt-solving tutor, and practice test generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

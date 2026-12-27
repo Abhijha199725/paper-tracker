@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+
+/* Subtle prose styles for rendered AI Markdown responses */
+.studypilot-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.studypilot-prose h1,
+.studypilot-prose h2,
+.studypilot-prose h3,
+.studypilot-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  line-height: 1.3;
+}
+
+.studypilot-prose h2 { font-size: 1.1rem; }
+.studypilot-prose h3 { font-size: 1rem; }
+.studypilot-prose h4 { font-size: 0.9375rem; }
+
+.studypilot-prose p {
+  margin-bottom: 0.65em;
+}
+
+.studypilot-prose ul,
+.studypilot-prose ol {
+  padding-left: 1.35rem;
+  margin-bottom: 0.7em;
+}
+
+.studypilot-prose ul { list-style-type: disc; }
+.studypilot-prose ol { list-style-type: decimal; }
+
+.studypilot-prose li {
+  margin-bottom: 0.28em;
+}
+
+.studypilot-prose strong {
+  font-weight: 600;
+}
+
+.studypilot-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background-color: rgba(100, 116, 139, 0.12);
+}
+
+.studypilot-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  overflow-x: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  margin: 0.75em 0;
+}
+
+.studypilot-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.studypilot-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.875rem;
+}
+
+.studypilot-prose th,
+.studypilot-prose td {
+  border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.studypilot-prose th {
+  font-weight: 600;
+}
+
+.studypilot-prose blockquote {
+  margin: 0.75em 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  background-color: rgba(100, 116, 139, 0.08);
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

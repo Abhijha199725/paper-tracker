@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private ICSE Class 10 student profile, preferences, and exam schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "classLevel": { "type": "integer" },
+        "board": { "type": "string", "enum": ["ICSE"] },
+        "examYear": { "type": "integer" },
+        "examStartDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "dailyStudyHours": { "type": "number" },
+        "preferredTimings": { "type": "array" },
+        "currentPerformance": { "type": "string", "maxLength": 60 },
+        "strongSubjects": { "type": "array" },
+        "weakSubjects": { "type": "array" },
+        "selectedSubjects": { "type": "array" },
+        "targetPercentage": { "type": "number" },
+        "tuitionSchedule": { "type": "string", "maxLength": 400 },
+        "schoolSchedule": { "type": "string", "maxLength": 400 },
+        "weeklyHolidays": { "type": "array" },
+        "onboardingComplete": { "type": "boolean" },
+        "darkMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "classLevel", "board", "examYear", "examStartDate", "dailyStudyHours", "selectedSubjects", "targetPercentage", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "ICSE Class 10 subject metadata owned by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["core", "optional"] },
+        "syllabusSource": { "type": "string", "enum": ["official", "uploaded", "custom"] },
+        "syllabusYear": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "syllabusSource", "syllabusYear", "createdAt", "updatedAt"]
+    },
+    "SyllabusChapter": {
+      "title": "SyllabusChapter",
+      "description": "Chapter-level syllabus tracker item for a subject.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "topics": { "type": "array" },
+        "completionPercent": { "type": "number" },
+        "status": { "type": "string", "enum": ["Not Started", "Currently Studying", "Completed", "Revision Required", "Test Pending", "Mastered"] },
+        "dateStarted": { "type": "string", "maxLength": 20 },
+        "dateCompleted": { "type": "string", "maxLength": 20 },
+        "confidence": { "type": "integer" },
+        "lastRevisionDate": { "type": "string", "maxLength": 20 },
+        "testScore": { "type": "number" },
+        "questionsPractised": { "type": "integer" },
+        "accuracyPercent": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "personalNotes": { "type": "string", "maxLength": 3000 },
+        "sourceType": { "type": "string", "enum": ["official", "uploaded", "practice"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "subjectName", "name", "topics", "completionPercent", "status", "confidence", "questionsPractised", "difficulty", "sourceType", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Scheduled study block in the adaptive timetable.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "slot": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "activity": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "durationMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+        "phase": { "type": "string", "maxLength": 80 },
+        "rationale": { "type": "string", "maxLength": 400 },
+        "completed": { "type": "boolean" },
+        "skipped": { "type": "boolean" },
+        "rescheduledFromDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "slot", "subjectName", "chapterName", "activity", "durationMinutes", "priority", "phase", "completed", "skipped", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Recorded school test, unit test, pre-board, mock, or practice assessment.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "examType": { "type": "string", "enum": ["School Exam", "Unit Test", "Class Test", "Chapter Assessment", "Pre-Board", "Mock Exam", "Practice Test"] },
+        "examDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "maxMarks": { "type": "number" },
+        "marksObtained": { "type": "number" },
+        "timeTakenMinutes": { "type": "integer" },
+        "questionsAttempted": { "type": "integer" },
+        "questionsCorrect": { "type": "integer" },
+        "questionsIncorrect": { "type": "integer" },
+        "questionsUnanswered": { "type": "integer" },
+        "isAiEvaluated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "title", "examType", "examDate", "maxMarks", "marksObtained", "timeTakenMinutes", "questionsAttempted", "questionsCorrect", "questionsIncorrect", "questionsUnanswered", "isAiEvaluated", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily student reflection and study log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "studied": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "understood": { "type": "string", "maxLength": 2000 },
+        "difficult": { "type": "string", "maxLength": 2000 },
+        "needsRevision": { "type": "string", "maxLength": 2000 },
+        "unsolvedQuestions": { "type": "string", "maxLength": 2000 },
+        "studyHours": { "type": "number" },
+        "productivityRating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "studied", "studyHours", "productivityRating", "createdAt", "updatedAt"]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "Saved Ask StudyPilot AI doubt-solving conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "style": { "type": "string", "enum": ["Simple English", "Detailed English", "Hinglish"] },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subjectName", "style", "messages", "createdAt", "updatedAt"]
+    },
+    "UploadedDocument": {
+      "title": "UploadedDocument",
+      "description": "Metadata and extracted summary for uploaded syllabus PDFs, PYQs, specimen, or mock papers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["syllabus", "pyq", "specimen", "mock", "notes"] },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "integer" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "extractedSummary": { "type": "string", "maxLength": 6000 },
+        "extractedChaptersCount": { "type": "integer" },
+        "repeatedThemes": { "type": "array" },
+        "attempted": { "type": "boolean" },
+        "scoreObtained": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "subjectName", "year", "fileName", "extractedSummary", "createdAt", "updatedAt"]
+    },
+    "PracticeTest": {
+      "title": "PracticeTest",
+      "description": "AI-generated chapter or subject test with evaluation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Mixed"] },
+        "testType": { "type": "string", "maxLength": 80 },
+        "timeLimitMinutes": { "type": "integer" },
+        "maxMarks": { "type": "number" },
+        "questions": { "type": "array" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "marksObtained": { "type": "number" },
+        "evaluationSummary": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "chapterName", "difficulty", "testType", "timeLimitMinutes", "maxMarks", "questions", "status", "createdAt", "updatedAt"]
+    },
+    "AiRecommendation": {
+      "title": "AiRecommendation",
+      "description": "Saved AI Academic Mentor recommendations and Q&A logs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["mentor_brief", "mentor_qa", "parent_observation"] },
+        "question": { "type": "string", "maxLength": 500 },
+        "responseMarkdown": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "focusSubjects": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "responseMarkdown", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Authenticated student's profile and exam configuration (strictly owner-only)."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student's selected ICSE subjects."
+    },
+    "/users/{userId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/SyllabusChapter" },
+      "description": "Chapter-level syllabus tracker entries."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Generated adaptive daily study timetable tasks."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Academic test and exam score records."
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Daily study journal reflections."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/ChatConversation" },
+      "description": "Saved Ask StudyPilot AI tutor threads."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/UploadedDocument" },
+      "description": "Uploaded syllabus PDFs, PYQs, specimen papers, and extracted summaries."
+    },
+    "/users/{userId}/tests/{testId}": {
+      "schema": { "$ref": "#/entities/PracticeTest" },
+      "description": "AI-generated practice tests and evaluations."
+    },
+    "/users/{userId}/recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/AiRecommendation" },
+      "description": "Saved AI Mentor briefs, answers, and parent dashboard observations."
+    }
+  }
+}
